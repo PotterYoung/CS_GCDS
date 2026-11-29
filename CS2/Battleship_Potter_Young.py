@@ -4,7 +4,7 @@ import time
 import playsound
 
 def main():
-    winner = -1 # Setting a variable to determine the winner later on
+    winner = -1                                 # Setting a variable to determine the winner later on
     p1_def_board = [[' ', ' ' , ' ', ' ', ' '], # Setting a blank 5x5 board for the attack/defense of each player
                     [' ', ' ', ' ', ' ', ' '], 
                     [' ', ' ', ' ', ' ', ' '],
@@ -29,11 +29,11 @@ def main():
                     [' ', ' ', ' ', ' ', ' '],
                     [' ', ' ', ' ', ' ', ' ']]
 
-    print('Which mode do you want to play?\n1. Singleplayer\n2. Multiplayer') # Prompting the player to choose either singleplayer or multiplayer gamemodes
+    print('Which mode do you want to play?\n1. Singleplayer\n2. Multiplayer')   # Prompting the player to choose either singleplayer or multiplayer gamemodes
     while True:
         gm_choice = input('')
-        if gm_choice == '1': # If the player chooses singleplayer
-            print('Enter a name for player 1') # Only prompt for one name
+        if gm_choice == '1':                                                    # If the player chooses singleplayer
+            print('Enter a name for player 1')                                  # Only prompt for one name
             while True:
                 p1_name = input('')
                 if p1_name == '':
@@ -41,8 +41,8 @@ def main():
                 else:
                     break
             break
-        elif gm_choice == '2': # If the playe rchooses multiplayer
-            print('Enter a name for player 1') # Prompt for two names
+        elif gm_choice == '2':                                                  # If the playe chooses multiplayer
+            print('Enter a name for player 1')                                  # Prompt for two names
             while True:
                 p1_name = input('')
                 if p1_name == '':
@@ -57,43 +57,43 @@ def main():
                         print('Please enter a name')
                     else:
                         break
-                if p2_name.lower() == p1_name.lower(): # Making sure the names aren't the same
+                if p2_name.lower() == p1_name.lower():                          # Making sure the names aren't the same
                     print('Please enter a unique name')
                 else:
                     break
             break
         else:
-            print('Please enter 1 or 2') # Making sure it's a valid choice
+            print('Please enter 1 or 2')                                        # Making sure it's a valid choice
 
     while True:
         if os.name == 'nt': # Clearing the terminal
             os.system('cls')
 
-        print_board(p2_atk_board) # Printing a blank board as a template
-        manual_place_dots(p1_def_board, 5) # Prompting the player to place dots
+        print_board(p2_atk_board)                                           # Printing a blank board as a template
+        manual_place_dots(p1_def_board, 5)                                  # Prompting the player to place dots
         time.sleep(1)
-        if os.name == 'nt': # Clearing the terminal
+        if os.name == 'nt':                                                 # Clearing the terminal
             os.system('cls')
 
-        if gm_choice == '1': # If the player chose singleplayer
-            place_dots(p2_def_board, 5) # Automatically placing random dots
-        elif gm_choice == '2': # If the player chose multiplayer
-            print_board(p2_atk_board) # Printing a blank board as a template
-            manual_place_dots(p2_def_board, 5) # Prompting the player to place dots
-            input(f"Press enter to continue to {p1_name}'s turn") # Adding a sort of "buffer" imbetween to prevent one player from accidentally seeing the other's board
+        if gm_choice == '1':                                                # If the player chose singleplayer
+            place_dots(p2_def_board, 5)                                     # Automatically placing random dots
+        elif gm_choice == '2':                                              # If the player chose multiplayer
+            print_board(p2_atk_board)                                       # Printing a blank board as a template
+            manual_place_dots(p2_def_board, 5)                              # Prompting the player to place dots
+            input(f"Press enter to continue to {p1_name}'s turn")           # Adding a sort of "buffer" imbetween to prevent one player from accidentally seeing the other's board
 
         if os.name == 'nt':
             os.system('cls')
 
-        for i in range(10): # For 10 total rounds
-            print(f'{10-i} turns remaining!\n') # Print remaining turn count
-            player_turn(p1_def_board, p1_atk_board, p2_def_board, p1_name) # Get player 1's actions for the turn
-            if dots_remaining(p2_def_board) == 0: # Check if player 2 has no dots remaining
+        for i in range(10):                                                 # For 10 total rounds
+            print(f'{10-i} turns remaining!\n')                             # Print remaining turn count
+            player_turn(p1_def_board, p1_atk_board, p2_def_board, p1_name)  # Get player 1's actions for the turn
+            if dots_remaining(p2_def_board) == 0:                           # Check if player 2 has no dots remaining
                 winner = 1
                 break
-            if gm_choice == '1': # If the player chose singleplayer
-                ai_shot(p2_atk_board, p1_def_board) # Automatically shooting a random shot
-            elif gm_choice == '2': # If the player chose multiplayer
+            if gm_choice == '1':                                            # If the player chose singleplayer
+                ai_shot(p2_atk_board, p1_def_board)                         # Automatically shooting a random shot
+            elif gm_choice == '2':                                          # If the player chose multiplayer
                 print(f'{10-i} turns remaining!\n')
                 player_turn(p2_def_board, p2_atk_board, p1_def_board, p2_name)
             if dots_remaining(p1_def_board) == 0:
@@ -101,16 +101,16 @@ def main():
                 break
         if os.name == 'nt':
             os.system('cls')
-        if winner == 1: # Checking which player has won
+        if winner == 1:                                                     # Checking which player has won
             print(f'{p1_name} has won!')
-            playsound.playsound('confetti.mp3') # Playing a confetti sound effect
+            playsound.playsound('confetti.mp3')                             # Playing a confetti sound effect
         elif winner == 2:
             print(f'{p2_name} has won!')
             playsound.playsound('confetti.mp3')
         else:
             print('Tie')
 
-        print('Do you want to play again? (Y/N) ') # Prompting player to play again
+        print('Do you want to play again? (Y/N) ')                          # Prompting player to play again
         while True:
             pa_answer = input('').lower()
             if pa_answer == 'n':
@@ -121,7 +121,7 @@ def main():
                 print('Please enter a valid input')
         if pa_answer == 'n':
             quit()
-        elif pa_answer == 'y': # Clearing each board to restart the game with
+        elif pa_answer == 'y':                                              # Clearing each board to restart the game with
             p1_def_board = clear_board()
             p2_def_board = clear_board()
             p1_atk_board = clear_board()
@@ -178,11 +178,11 @@ def player_turn(pl_def_board, pl_atk_board, en_board, p_name):
     print('Fire here:')
     print_board(pl_atk_board)
     result = fire_shot(pl_atk_board, en_board)
-    if result == True:
+    if result == True:                                          # Checking if the shot hit
         print('Hit!')
-        playsound.playsound('boom.mp3')
+        playsound.playsound('boom.mp3')                         # Playing an explosion sound
         hit = True
-    elif result == -1:
+    elif result == -1:                                          # If the place has already been hit
         print('That place has already been hit')
         hit = False
         time.sleep(.5)
@@ -192,7 +192,7 @@ def player_turn(pl_def_board, pl_atk_board, en_board, p_name):
         time.sleep(.5)
     if os.name == 'nt':
         os.system('cls')
-    input('Press enter to continue to the next players turn')
+    input('Press enter to continue to the next players turn')   # The same "buffer" as before
     if os.name == 'nt':
         os.system('cls')
     if hit == True:
@@ -309,14 +309,14 @@ def ai_shot(ai_board, en_board):
     '''
     while True:
         cords = random.randint(0,4), random.randint(0,4)
-        if ai_board[cords[1]][cords[0]] == ' ':
+        if ai_board[cords[1]][cords[0]] == ' ':     # Checking if the random number is an open space
             break
-    if en_board[cords[1]][cords[0]] == ' ':
-        ai_board[cords[1]][cords[0]] = '-'
+    if en_board[cords[1]][cords[0]] == ' ':         # If the space is empty
+        ai_board[cords[1]][cords[0]] = '-'          # Set the space to a "no hit" mark on the "attack board"
         return False
-    else:
-        ai_board[cords[1]][cords[0]] = '✴︎'
-        en_board[cords[1]][cords[0]] = '✴︎'
+    else:                                           # If the space is full
+        ai_board[cords[1]][cords[0]] = '✴︎'         # Set the space to a "hit" mark on the "attack board"
+        en_board[cords[1]][cords[0]] = '✴︎'         # Set the space to a "hit" mark on the enemy's board
         return True
 
 def fire_shot(pl_board, en_board):
@@ -335,14 +335,14 @@ def fire_shot(pl_board, en_board):
     cord_row = cords[0]
     cord_col = cords[1]
     playsound.playsound('cannon.mp3')
-    if en_board[cord_row][cord_col] == ' ':
-        pl_board[cord_row][cord_col] = '-'
+    if en_board[cord_row][cord_col] == ' ':     # If the space is empty
+        pl_board[cord_row][cord_col] = '-'      # Set the space to a "no hit" mark on the "attack board" 
         return False
-    elif pl_board[cord_row][cord_col] == '✴︎':
+    elif pl_board[cord_row][cord_col] == '✴︎':  # If the space isn't empty but has already been hit
         return -1
-    else:
-        pl_board[cord_row][cord_col] = '✴︎'
-        en_board[cord_row][cord_col] = '✴︎'
+    else:                                       # If the space is full
+        pl_board[cord_row][cord_col] = '✴︎'     # Set the space to a "hit" mark on the "attack board"
+        en_board[cord_row][cord_col] = '✴︎'     # Set the space to a "hit" mark on the enemy's board
         return True
 
 def manual_place_dots(board, dot_amount, dot_symbol = 'O'):
