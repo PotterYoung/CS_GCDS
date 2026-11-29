@@ -1,7 +1,3 @@
-# The idea: medieval theming (instead of water with ships like a kingdom with buildings), player vs player, 
-# make it blank between each turn with a press enter to continue to switch each player's turn
-# maybe have optional challenges/other modes like a certain square that instantly loses you the game and other stuff
-
 import os
 import random
 import time
