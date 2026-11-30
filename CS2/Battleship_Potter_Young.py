@@ -191,10 +191,6 @@ def player_turn(pl_def_board, pl_atk_board, en_board, p_name):
         print('Hit!')
         playsound.playsound('boom.mp3')                         # Playing an explosion sound
         hit = True
-    elif result == -1:                                          # If the place has already been hit
-        print('That place has already been hit')
-        hit = False
-        time.sleep(.5)
     else:
         print('Miss!')
         hit = False
@@ -340,15 +336,19 @@ def fire_shot(pl_board, en_board):
         Integer: If the shot hit an already shot at point
     '''
     print('Where do you want to shoot? (Use the correct format of A1-E5)')
-    cords = get_shot()
-    cord_row = cords[0]
-    cord_col = cords[1]
-    playsound.playsound('cannon.mp3')
+    while True:
+        cords = get_shot()
+        cord_row = cords[0]
+        cord_col = cords[1]
+        if pl_board[cord_row][cord_col] == ' ': # Making sure the input hasn't already been fired at
+            playsound.playsound('cannon.mp3')
+            break
+        else:
+            print('That space has already been hit')
+            continue
     if en_board[cord_row][cord_col] == ' ':     # If the space is empty
         pl_board[cord_row][cord_col] = '-'      # Set the space to a "no hit" mark on the "attack board" 
         return False
-    elif pl_board[cord_row][cord_col] == '✴︎':  # If the space isn't empty but has already been hit
-        return -1
     else:                                       # If the space is full
         pl_board[cord_row][cord_col] = '✴︎'     # Set the space to a "hit" mark on the "attack board"
         en_board[cord_row][cord_col] = '✴︎'     # Set the space to a "hit" mark on the enemy's board
