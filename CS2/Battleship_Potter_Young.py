@@ -1,3 +1,12 @@
+'''
+Name: Potter Young
+Description: The game Battleship
+Bugs: None known
+Date: 11/31/26
+Bonuses: Sound effects, singleplayer and multiplayer modes
+Log: Version 1.0: 11/30/26
+'''
+
 import os
 import random
 import time
