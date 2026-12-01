@@ -13,8 +13,8 @@ import time
 import playsound
 
 def main():
-    winner = -1                                 # Setting a variable to determine the winner later on
-    p1_def_board = [[' ', ' ' , ' ', ' ', ' '], # Setting a blank 5x5 board for the attack/defense of each player
+    winner = -1                                                                 # Setting a variable to determine the winner later on
+    p1_def_board = [[' ', ' ' , ' ', ' ', ' '],                                 # Setting a blank 5x5 board for the attack/defense of each player
                     [' ', ' ', ' ', ' ', ' '], 
                     [' ', ' ', ' ', ' ', ' '],
                     [' ', ' ', ' ', ' ', ' '],
