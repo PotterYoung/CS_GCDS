@@ -51,38 +51,50 @@ def main():
             continue
         break
 
+
+    # Results
     pack_type = get_size(length, height, width)
-    print(pack_type) # Temp
+    if pack_type == 'Unmailable':
+        print('Unmailable')
+        quit()
+
     zone1 = get_zone(zip1)
     zone2 = get_zone(zip2)
-    print(zone1, zone2) # Temp
+    if zone1 < 0 or zone2 < 0:
+        print('Error with a zipcode number') # Failsave, but it shouldn't be possible
+        quit()
     if zone1 >= zone2:
-        zone_tax = zone1 - zone2
+        zone_diff = zone1 - zone2
     else:
-        zone_tax = zone2 - zone1
-    if zone_tax == 0:
-        zone_tax = 1
-    print(zone_tax) # Temp
+        zone_diff = zone2 - zone1
+    if zone_diff == 0:
+        zone_diff = 1
+
+    print(pack_type)
+    print(determine_cost(pack_type, zone_diff))
 
 def get_size(length, height, width):
-    if (length >= 3.5 and length <= 4.25 and height >= 3.5 and height <= 6 and width >= 0.007 and width <= .016):
+    if (length >= 3.5 and length <= 4.25 and height >= 3.5 and height <= 6 and width >= 0.007 and width <= 0.016):
         return 'Regular Post Card'
     
-    elif (length > 4.25 and length < 6 and height > 6 and height < 11.5 and width >= 0.007 and width <= .015):
+    elif (length >= 4.25 and length < 6 and height >= 6 and height < 11.5 and width >= 0.007 and width <= 0.015):
         return 'Large Post Card'
     
-    elif (length >= 3.5 and length <= 6.125 and height >= 5 and height <= 11.5 and width >= 0.016 and width <= .25):
+    elif (length >= 3.5 and length <= 6.125 and height >= 5 and height <= 11.5 and width >= 0.016 and width <= 0.25):
         return 'Envelope'
 
-    elif (length > 6.125 and length < 24 and height >= 11 and height <= 18 and width >= 0.25 and width <= .5):
+    elif (length >= 6.125 and length < 24 and height >= 11 and height <= 18 and width >= 0.25 and width <= 0.5):
         return 'Large Envelope'
 
-    elif (length + width) * 2 <= 84:
+    elif (length < 3.5 or height < 3.5 or width < 0.007):
+        return 'Unmailable'
+
+    elif length + 2 *(height + width) <= 84:
         return 'Package'
 
-    elif ((length + width) * 2 > 84 and (length + width) * 2 <= 130):
+    elif (length + 2 *(height + width) > 84 and length + 2 *(height + width) <= 130):
         return 'Large Package'
-    
+
     else:
         return 'Unmailable'
 
@@ -101,5 +113,23 @@ def get_zone(zone):
         return 6
     else:
         return -1
+
+def determine_cost(package_type, zone_difference):
+    if package_type == 'Regular Post Card':
+        price = .2 + (.03 * zone_difference)
+    elif package_type == 'Large Post Card':
+        price = .37 + (.03 * zone_difference)
+    elif package_type == 'Envelope':
+        price = .37 + (.04 * zone_difference)
+    elif package_type == 'Large Envelope':
+        price = .6 + (.05 * zone_difference)
+    elif package_type == 'Package':
+        price = 2.95 + (.25 * zone_difference)
+    elif package_type == 'Large Package':
+        price = 3.95 + (.35 * zone_difference)
+    else:
+        price = 'Unmailable'
+
+    return price
 
 main()
