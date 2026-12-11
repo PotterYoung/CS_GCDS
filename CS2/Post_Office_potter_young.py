@@ -61,7 +61,7 @@ def main():
     zone1 = get_zone(zip1)
     zone2 = get_zone(zip2)
     if zone1 < 0 or zone2 < 0:
-        print('Error with a zipcode number') # Failsave, but it shouldn't be possible
+        print('Error with a zipcode number') # Failsafe, but it shouldn't be possible
         quit()
     if zone1 >= zone2:
         zone_diff = zone1 - zone2
@@ -80,7 +80,7 @@ def get_size(length, height, width):
     elif (length >= 4.25 and length < 6 and height >= 6 and height < 11.5 and width >= 0.007 and width <= 0.015):
         return 'Large Post Card'
     
-    elif (length >= 3.5 and length <= 6.125 and height >= 5 and height <= 11.5 and width >= 0.016 and width <= 0.25):
+    elif (length >= 3.5 and length <= 6.125 and height >= 5 and height <= 11.5 and width >= 0.016 and width < 0.25):
         return 'Envelope'
 
     elif (length >= 6.125 and length < 24 and height >= 11 and height <= 18 and width >= 0.25 and width <= 0.5):
@@ -89,10 +89,12 @@ def get_size(length, height, width):
     elif (length < 3.5 or height < 3.5 or width < 0.007):
         return 'Unmailable'
 
-    elif length + 2 *(height + width) <= 84:
+    elif (length > 24 or height > 18 or width > 0.5 and length + 2 * (height + width) <= 84):
+        print(length + 2 * (height + width)) # temp
         return 'Package'
 
-    elif (length + 2 *(height + width) > 84 and length + 2 *(height + width) <= 130):
+    elif (length > 24 or height > 18 or width > 0.5 and length + 2 * (height + width) > 84 and length + 2 *(height + width) <= 130):
+        print(length + 2 * (height + width)) # temp
         return 'Large Package'
 
     else:
